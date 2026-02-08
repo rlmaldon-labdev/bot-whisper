@@ -1,0 +1,32 @@
+# Excluir arquivos de transcrição gerados (grandes)
+transcripts/
+Bobs/
+
+# Arquivos de áudio (não versionar)
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.opus
+*.webm
+*.mp4
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs e temporários
+*.log
+*.tmp
+log.txt
+
+# Ambiente e credenciais
+.env
+.env.*
+*.key
+
+# Arquivos pessoais/internos (não versionar)
+guia gpt
+PLAN.txt
