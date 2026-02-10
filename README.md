@@ -1,52 +1,65 @@
-# Bot Whisper + Ollama (Transcrição e Organização)
+# Bot Whisper - Transcrição e Organização de Áudio
 
-Este bot realiza um processo de duas etapas para garantir transcrições perfeitas:
-1.  **Transcrição**: Usa o **Whisper Large v3** (via faster-whisper) para converter áudio em texto com máxima precisão.
-2.  **Organização**: Usa o **Llama 3.1 8B** (via Ollama) para estruturar o texto em parágrafos, corrigir pontuação e falantes, igual ao Gemini.
+Transcrição de áudio de alta qualidade com Whisper + organização inteligente por IA.
 
-Tudo roda 100% localmente no seu PC (RTX 4060 recomendada).
+Suporta dois modos de execução:
+- **Local**: Whisper (GPU) + Ollama — 100% offline, requer GPU NVIDIA
+- **Cloud**: Groq API (Whisper) + Gemini API — roda em qualquer PC
 
-## Instalação (Primeira Vez)
+## Modo Local (GPU)
 
-1.  **Garanta que o WSL está instalado**: `wsl --install` no PowerShell Admin.
-2.  **Prepare o Ambiente**:
-    - Abra o terminal do WSL (Ubuntu).
-    - Navegue até a pasta deste bot (ex: `cd /mnt/d/projetos-juridicos/bot-whisper`).
-    - Rode o script de instalação para configurar GPU e Ollama:
-      ```bash
-      chmod +x setup_gpu.sh
-      ./setup_gpu.sh
-      ```
-    - Instale as bibliotecas Python necessárias:
-      ```bash
-      pip3 install faster-whisper
-      ```
+### Instalação
+1. **WSL**: `wsl --install` no PowerShell Admin.
+2. **Ambiente WSL**:
+   ```bash
+   cd /mnt/d/projetos-juridicos/bot-whisper
+   chmod +x setup_gpu.sh
+   ./setup_gpu.sh
+   pip3 install faster-whisper
+   ```
+3. **Modelo Llama**: `ollama pull llama3.1:8b`
 
-3.  **Baixe o Modelo Llama 3.1**:
-    - No terminal WSL, rode: `ollama pull llama3.1:8b`
+### Como Usar
+1. Abra um terminal WSL e rode: `ollama serve`
+2. Dê duplo clique em **`run_transcribe.bat`**
+3. Selecione a pasta com os áudios
 
-## Como Usar (Dia a Dia)
+---
 
-1.  **Inicie o Servidor Ollama** (Obrigatório!):
-    - Abra um terminal WSL e digite:
-      ```bash
-      ollama serve
-      ```
-    - Deixe essa janela aberta para o bot se comunicar com a IA.
+## Modo Cloud (APIs)
 
-2.  **Rode o Bot**:
-    - Dê um clique duplo em **`run_transcribe.bat`** (no Windows).
-    - Selecione a pasta com os áudios.
+### Instalação
+1. Crie uma conta no [Groq](https://console.groq.com/keys) e copie sua API key
+2. Crie uma API key do [Gemini](https://aistudio.google.com/apikey)
+3. Edite o arquivo `.env` na pasta do bot:
+   ```
+   GROQ_API_KEY=sua_chave_groq_aqui
+   GEMINI_API_KEY=sua_chave_gemini_aqui
+   ```
 
-3.  **Aguarde**:
-    - O bot vai transcrever tudo (Etapa 1).
-    - Depois vai organizar tudo (Etapa 2).
-    - O resultado final estará em `transcripts/TRANSCRICAO_ORGANIZADA_FINAL.txt`.
+### Como Usar
+1. Dê duplo clique em **`run_transcribe_cloud.bat`**
+2. Selecione a pasta com os áudios
+3. **Não precisa de WSL, GPU nem Ollama!**
+
+### Limites (Plano Gratuito)
+- **Groq**: ~2h de áudio/dia, arquivos até 25MB
+- **Gemini**: ~15 requisições/minuto
+
+---
+
+## Saída
+
+O resultado fica em `transcripts/` dentro da pasta escolhida:
+- `raw/` — transcrição bruta de cada áudio
+- `organized/` — resumo (IA) + verbatim formatado por áudio
+- `TRANSCRICAO_ORGANIZADA_FINAL.txt` — relatório combinado de todos os áudios
 
 ## Configuração
 
-Para mudar modelos ou configurações, edite o arquivo `run_transcribe.bat` com o Bloco de Notas:
-- `--model-whisper`: `large-v3` (padrão), `medium`, `small`.
-- `--model-ollama`: `llama3.1:8b` (padrão), `mistral`, `gemma`.
-- `--force`: Recria tudo do zero, ignorando caches.
-- `--skip-transcribe`: Pula a transcrição e vai direto para a organização (útil se você já transcreveu mas quer reorganizar).
+Argumentos do script (editáveis nos arquivos `.bat`):
+- `--mode`: `local` (padrão) ou `cloud`
+- `--model-whisper`: `large-v3` (padrão), `medium`, `small`
+- `--model-ollama`: `llama3.1:8b` (padrão)
+- `--force`: Recria tudo do zero
+- `--skip-transcribe`: Pula para organização
