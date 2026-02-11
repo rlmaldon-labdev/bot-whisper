@@ -172,7 +172,8 @@ class GroqTranscriber:
             data=body,
             headers={
                 "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": f"multipart/form-data; boundary={boundary}"
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "User-Agent": "BotWhisper/1.0"
             }
         )
 
