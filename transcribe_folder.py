@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional
 AUDIO_EXTS_DEFAULT = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".opus", ".webm", ".mp4"}
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
 GROQ_API_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
-GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent"
 
 def load_env_file():
     """Load API keys from .env file in the script's directory."""
@@ -297,7 +297,7 @@ class GeminiOrganizer:
 
     def ensure_model(self):
         """No-op for Gemini API."""
-        print("[Gemini] Using gemini-2.5-flash via API.")
+        print("[Gemini] Using gemini-3-flash-preview via API.")
 
     def organize(self, raw_text: str) -> str:
         # Same prompt as OllamaOrganizer
